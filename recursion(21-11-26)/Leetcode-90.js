@@ -1,34 +1,35 @@
 var subsetsWithDup = function (nums) {
-  let ans = [];
+  let subset = [];
+
   let output = [];
+
   let index = 0;
 
+  nums.sort((a, b) => a - b);
 
-  getAllSubsequences(nums, index, output, ans);
+  subsetFn(nums, subset, output, index);
 
-
-  return ans.sort();
+  return subset;
 };
 
-const getAllSubsequences = (nums, index, output, ans) => {
-  // base case
-  if (index >= nums.length) {
-    ans.push([...output]);
-    return;
-  }
+const subsetFn = (nums, subset, output, index) => {
+  subset.push([...output]);
 
-  // concept of include or exclude pattern
-
-  let value = nums[index];
+  // main logic
   // include
-  output.push(value);
-  getAllSubsequences(nums, index + 1, output, ans);
+  for (let i = index; i < nums.length; i++) {
+    if (i > index && nums[i] === nums[i - 1]) {
+      continue;
+    }
 
-  // exclude
-  output.pop();
-  getAllSubsequences(nums, index + 1, output, ans);
+    output.push(nums[i]);
+    subsetFn(nums, subset, output, i + 1);
+
+    // exclude
+    output.pop();
+  }
 };
 
-const nums = [1,2,2];
+const nums = [1, 2, 2];
 
 console.log(subsetsWithDup(nums));
