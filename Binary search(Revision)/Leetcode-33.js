@@ -64,5 +64,4 @@ const search = (arr, target) => {
 
 const arr = [4, 5, 6, 7];
 
-// console.log(pivotPoint(arr));
 console.log(search(arr, 5));
